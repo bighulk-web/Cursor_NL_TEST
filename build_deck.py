@@ -611,7 +611,7 @@ def slide8():
          color=WHITE, bold=True, font=TITLE_FONT, space_after=0)
     text(s, 11.7, 0.50, 1.0, 0.3,
          [{"text": "08", "size": 22, "color": CYAN, "bold": True, "align": PP_ALIGN.RIGHT},
-          {"text": "/ 8", "size": 10, "color": MUTED, "align": PP_ALIGN.RIGHT,
+          {"text": "/ 10", "size": 10, "color": MUTED, "align": PP_ALIGN.RIGHT,
            "space_after": 0}], space_after=0)
 
     reasons = [
@@ -687,7 +687,232 @@ Ask for the discovery workshop as the immediate next step — low commitment, hi
 """)
 
 
+def bullet_list(slide, x, y, w, items, color, size=10.5, gap=0.345,
+                dot=0.085, txt_color=DARKTXT, spacing=0.96):
+    """Render a vertical list with small coloured dots."""
+    for i, it in enumerate(items):
+        yy = y + i*gap
+        oval(slide, x, yy + 0.055, dot, color)
+        text(slide, x + dot + 0.14, yy - 0.03, w - dot - 0.18, gap,
+             [{"text": it, "size": size, "color": txt_color, "spacing": spacing,
+               "space_after": 0}], space_after=0)
+
+
+def value_check(slide, x, y, w, label, color=GREEN, size=11.5, txt=WHITE):
+    oval(slide, x, y + 0.02, 0.26, color)
+    draw_icon(slide, "check", x, y + 0.02, 0.26, WHITE)
+    text(slide, x + 0.40, y - 0.04, w - 0.45, 0.4,
+         [{"text": label, "size": size, "color": txt, "bold": True,
+           "spacing": 0.96, "space_after": 0}], anchor=MSO_ANCHOR.MIDDLE,
+         space_after=0)
+
+
+# =========================================================================== #
+# SLIDE 9 — Talent Acquisition & Workforce Readiness
+# =========================================================================== #
+def slide9():
+    s = new_slide(LIGHT)
+    page_header(
+        s, "Talent Acquisition & Workforce Readiness",
+        "Building High-Performance Customer Experience Teams", 9, accent=TEAL,
+        sub="The right people, hired fast and continuously developed — the foundation of great CX.",
+    )
+
+    pillars = [
+        ("Scalable Recruitment Engine", "megaphone", BLUE, [
+            "Dedicated in-house recruitment teams with proven ramp-up",
+            "University & campus hiring, referrals, job portals & drives",
+            "Rapid scaling for seasonal peaks & growth phases",
+        ]),
+        ("Rigorous Selection Process", "search", PURPLE, [
+            "Communication & customer-service aptitude assessments",
+            "Technical & process competency evaluation",
+            "Operational & behavioral interviews",
+            "Background verification & compliance checks",
+        ]),
+        ("Customer-Centric Workforce", "headset", CORAL, [
+            "Trained for voice, chat, email, social & back-office",
+            "Multilingual support capabilities",
+            "Empathy, problem-solving & CX excellence focus",
+        ]),
+        ("Continuous Learning Culture", "beaker", GREEN, [
+            "Structured onboarding & certification programs",
+            "Regular refresher training & coaching",
+            "Ongoing performance monitoring & skill enhancement",
+        ]),
+    ]
+    cw, ch, gx, gy = 5.97, 1.93, 0.15, 0.14
+    x0, y0 = 0.62, 1.62
+    for i, (title, ic, col, items) in enumerate(pillars):
+        r, c = divmod(i, 2)
+        x = x0 + c*(cw+gx)
+        y = y0 + r*(ch+gy)
+        card(s, x, y, cw, ch, fill=CARD, line_c=LINE, radius=0.06)
+        rrect(s, x, y, cw, 0.62, fill=col, radius=0.06)
+        rect(s, x, y + 0.40, cw, 0.22, fill=col)
+        badge(s, x + 0.24, y + 0.12, 0.40, _tint(col, 0.20), ic, glyph=WHITE)
+        text(s, x + 0.78, y + 0.15, cw - 1.0, 0.4,
+             [{"text": title, "size": 13.5, "color": WHITE, "bold": True,
+               "space_after": 0}], anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+        bullet_list(s, x + 0.30, y + 0.80, cw - 0.55, items, col, size=10.3,
+                    gap=0.275 if len(items) == 4 else 0.33)
+
+    # Business value ribbon
+    by = 5.78
+    rrect(s, 0.62, by, 12.09, 0.92, fill=INK, radius=0.08)
+    rrect(s, 0.62, by, 0.10, 0.92, fill=TEAL, radius=0.0)
+    text(s, 0.92, by + 0.10, 2.2, 0.7,
+         [{"text": "BUSINESS", "size": 11, "color": CYAN, "bold": True,
+           "space_after": 0},
+          {"text": "VALUE", "size": 11, "color": CYAN, "bold": True,
+           "space_after": 0}], anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+    vals = ["Faster ramp-up of support teams", "Consistent service quality",
+            "Reduced attrition risk", "Improved CSAT & brand representation"]
+    vw = 2.42
+    for i, v in enumerate(vals):
+        value_check(s, 2.86 + i*vw, by + 0.30, vw, v, color=GREEN, size=10.5,
+                    txt=WHITE)
+
+    footer(s, TEAL)
+    notes(s, """
+Great CX starts with great people. This slide shows that Netlink can hire the right talent at scale, select rigorously, and keep developing the team.
+
+Four pillars:
+• Scalable recruitment engine — dedicated in-house recruiters plus multiple sourcing channels (university partnerships, campus hiring, referrals, job portals, drives) let us ramp quickly for seasonal peaks and growth.
+• Rigorous selection — aptitude, technical/process competency, behavioral interviews, and background/compliance checks ensure quality and trust from day one.
+• Customer-centric workforce — agents are cross-trained across voice, chat, email, social and back-office, offer multilingual support, and are selected for empathy and problem-solving.
+• Continuous learning — structured onboarding and certification, refresher coaching, and ongoing performance monitoring keep skills sharp.
+
+Tie it to business value: faster ramp-up, consistent quality, lower attrition risk, and better customer satisfaction and brand representation. In short — a workforce engineered for e-commerce CX.
+""")
+
+
+# =========================================================================== #
+# SLIDE 10 — Transition & Go-Live Methodology
+# =========================================================================== #
+def slide10():
+    s = new_slide(LIGHT)
+    page_header(
+        s, "Transition & Go-Live Methodology",
+        "Proven Transition Framework for Seamless Service Launch", 10,
+        accent=BLUE,
+        sub="A structured, low-risk path from kick-off to steady-state operations in ~6 weeks.",
+    )
+
+    phases = [
+        ("Discovery &\nSolution Design", "WEEK 1", "search", BLUE, [
+            "Business requirement workshops",
+            "Process mapping & knowledge transfer",
+            "KPI & SLA alignment",
+            "Technology & integration assessment",
+        ]),
+        ("Recruitment\n& Training", "WEEKS 2-3", "users", TEAL, [
+            "Team hiring & onboarding",
+            "Product, process & platform training",
+            "Knowledge assessments & certifications",
+            "Mock transactions & simulations",
+        ]),
+        ("Pilot &\nNesting", "WEEK 4", "beaker", PURPLE, [
+            "Controlled pilot launch",
+            "Close supervision & coaching",
+            "QA monitoring & calibration",
+            "Process refinement & optimization",
+        ]),
+        ("Go-Live &\nHypercare", "WEEKS 5-6", "rocket", CORAL, [
+            "Full production deployment",
+            "Daily operational governance",
+            "Real-time reporting & analytics",
+            "Continuous improvement initiatives",
+        ]),
+    ]
+    cw, gx, x0 = 2.92, 0.13, 0.62
+    ytop = 1.66
+    chh = 3.18
+    # timeline spine
+    spine_y = ytop + 0.30
+    line(s, x0 + 0.3, spine_y, x0 + 4*cw + 3*gx - 0.3, spine_y, _tint(BLUE, 0.55), 2.0)
+    for i, (title, wk, ic, col, items) in enumerate(phases):
+        x = x0 + i*(cw+gx)
+        # phase number node on spine
+        oval(s, x + cw/2 - 0.22, spine_y - 0.22, 0.44, col)
+        text(s, x + cw/2 - 0.22, spine_y - 0.205, 0.44, 0.4, f"P{i+1}",
+             size=13, color=WHITE, bold=True, align=PP_ALIGN.CENTER, space_after=0)
+        cy = spine_y + 0.40
+        card(s, x, cy, cw, chh, fill=CARD, line_c=LINE, radius=0.07)
+        rrect(s, x, cy, cw, 0.86, fill=col, radius=0.07)
+        rect(s, x, cy + 0.5, cw, 0.36, fill=col)
+        badge(s, x + 0.22, cy + 0.16, 0.52, _tint(col, 0.20), ic, glyph=WHITE)
+        text(s, x + 0.84, cy + 0.10, cw - 0.95, 0.7,
+             [{"text": wk, "size": 9, "color": _tint(col, 0.7), "bold": True,
+               "space_after": 0},
+              {"text": title, "size": 12.5, "color": WHITE, "bold": True,
+               "spacing": 0.92, "space_after": 0}], space_after=0)
+        bullet_list(s, x + 0.24, cy + 1.04, cw - 0.42, items, col, size=9.6,
+                    gap=0.40, dot=0.08)
+        if i < 3:
+            shp(s, MSO_SHAPE.CHEVRON, x + cw + gx/2 - 0.12, spine_y - 0.13,
+                0.26, 0.28, fill=_tint(BLUE, 0.45), adj=[0.5])
+
+    # bottom band: risk mitigation + business value
+    bb = 5.42
+    bh = 1.46
+    # left: risk mitigation
+    lw = 7.05
+    card(s, 0.62, bb, lw, bh, fill=WHITE, line_c=LINE, radius=0.06)
+    rrect(s, 0.62, bb, 0.09, bh, fill=AMBER, radius=0.0)
+    badge(s, 0.86, bb + 0.16, 0.42, AMBER, "shield")
+    text(s, 1.42, bb + 0.19, lw - 1.0, 0.3, "RISK MITIGATION MEASURES",
+         size=11.5, color=INK, bold=True, space_after=0)
+    risks = ["Dedicated transition manager",
+             "Business continuity & disaster recovery readiness",
+             "Workforce backup planning",
+             "Governance reviews & stakeholder checkpoints"]
+    for i, rk in enumerate(risks):
+        r, c = divmod(i, 2)
+        rx = 0.96 + c*3.45
+        ry = bb + 0.66 + r*0.38
+        oval(s, rx, ry + 0.04, 0.16, AMBER)
+        text(s, rx + 0.28, ry - 0.02, 3.15, 0.35,
+             [{"text": rk, "size": 10, "color": DARKTXT, "spacing": 0.94,
+               "space_after": 0}], anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+
+    # right: business value
+    rx0 = 7.86
+    rw = 4.85
+    rrect(s, rx0, bb, rw, bh, fill=INK, radius=0.06)
+    rrect(s, rx0, bb, 0.09, bh, fill=GREEN, radius=0.0)
+    text(s, rx0 + 0.30, bb + 0.16, rw - 0.5, 0.3, "BUSINESS VALUE", size=11.5,
+         color=GREEN, bold=True, space_after=0)
+    vals = ["Faster time-to-value", "Minimal operational disruption",
+            "Controlled risk during transition", "Accelerated path to SLA achievement"]
+    for i, v in enumerate(vals):
+        r, c = divmod(i, 2)
+        vx = rx0 + 0.30 + c*2.30
+        vy = bb + 0.62 + r*0.40
+        oval(s, vx, vy + 0.02, 0.20, GREEN)
+        draw_icon(s, "check", vx, vy + 0.02, 0.20, WHITE)
+        text(s, vx + 0.30, vy - 0.04, 2.05, 0.35,
+             [{"text": v, "size": 9.5, "color": WHITE, "spacing": 0.92,
+               "space_after": 0}], anchor=MSO_ANCHOR.MIDDLE, space_after=0)
+
+    footer(s, BLUE)
+    notes(s, """
+Close any "how risky is switching providers?" concern. We run a proven, phased transition that gets you to value fast while controlling risk.
+
+Walk the timeline left to right (~6 weeks):
+• Phase 1 — Discovery & Solution Design (Week 1): requirement workshops, process mapping and knowledge transfer, KPI/SLA alignment, and a technology & integration assessment.
+• Phase 2 — Recruitment & Training (Weeks 2-3): hire and onboard the team, deliver product/process/platform training, run knowledge assessments and certifications, and practice with mock transactions and simulations.
+• Phase 3 — Pilot & Nesting (Week 4): a controlled pilot under close supervision and coaching, with QA monitoring, performance calibration, and process refinement.
+• Phase 4 — Go-Live & Hypercare (Weeks 5-6): full production deployment with daily operational governance, real-time reporting, and continuous improvement.
+
+Risk mitigation runs throughout: a dedicated transition manager, business continuity / disaster recovery readiness, workforce backup planning, and regular governance reviews and stakeholder checkpoints.
+
+Business value: faster time-to-value, minimal disruption, controlled risk, and an accelerated path to hitting SLAs.
+""")
+
+
 slide1(); slide2(); slide3(); slide4(); slide5(); slide6(); slide7(); slide8()
+slide9(); slide10()
 
 OUT = "Netlink_Ecommerce_CX_Executive_Deck.pptx"
 prs.save(OUT)

@@ -1,6 +1,6 @@
 # Netlink — E-Commerce CX Executive Sales Deck
 
-A professional, 8-slide executive sales presentation positioning **Netlink** as a
+A professional, 10-slide executive sales presentation positioning **Netlink** as a
 strategic **Customer Experience (CX) partner** for e-commerce companies evaluating
 customer-support and contact-center outsourcing partners.
 
@@ -13,7 +13,7 @@ are required**).
 
 | File | Description |
 | --- | --- |
-| `Netlink_Ecommerce_CX_Executive_Deck.pptx` | The editable presentation (16:9, 8 slides, speaker notes on every slide). |
+| `Netlink_Ecommerce_CX_Executive_Deck.pptx` | The editable presentation (16:9, 10 slides, speaker notes on every slide). |
 | `Netlink_Ecommerce_CX_Executive_Deck.pdf`  | A ready-to-view PDF render of the deck. |
 | `build_deck.py` | Slide-by-slide content and layout. |
 | `deckkit.py`    | Reusable design system: colour palette, shape helpers, KPI cards, chevron flows, and the vector icon library. |
@@ -28,6 +28,8 @@ are required**).
 6. **Quality, Compliance & Scalability** — QA framework, ISO-aligned security & BCP, and elastic ramp-up for peak/festival/flash-sale events.
 7. **Delivery Model & Governance** — the operating-model pipeline (Customer → Support → QA → Back Office → Analytics → Governance Dashboard) + governance cadence.
 8. **Why Partner With Netlink** — six reasons to partner, closing statement, and the engagement path: Discovery Workshop → Pilot → Solution Design → Go-Live.
+9. **Talent Acquisition & Workforce Readiness** — scalable recruitment, rigorous selection, customer-centric workforce, continuous learning, and the business value.
+10. **Transition & Go-Live Methodology** — a 4-phase (~6-week) transition timeline with risk-mitigation measures and business value.
 
 > **Source material note:** The uploaded Netlink capability documents, call-center
 > capability deck, and technical proposal were not present in this repository's

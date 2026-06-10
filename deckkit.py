@@ -193,7 +193,7 @@ def text(slide, x, y, w, h, lines, size=14, color=GRAY, bold=False,
     return tb
 
 
-def page_header(slide, eyebrow, title, idx, total=8, accent=TEAL,
+def page_header(slide, eyebrow, title, idx, total=10, accent=TEAL,
                 title_color=INK, sub=None, left=0.62, top=0.42, width=11.3):
     """Standard slide header: accent tick, eyebrow, title, page tag."""
     # accent tick
