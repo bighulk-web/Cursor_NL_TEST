@@ -1,3 +1,45 @@
+# Presales Decks
+
+This repo contains programmatically generated, fully-editable presentation decks
+(built with [`python-pptx`](https://python-pptx.readthedocs.io/) — every icon and
+diagram is a hand-built vector, so no external images/fonts are required).
+
+## Stellantis · Factory Booster Day 2026 — Challenge #106 Solution
+
+A Lumenore AI / Netlink-branded **11-slide solution presentation** answering
+Challenge #106: *"How can we consolidate multiple isolated data sources into a
+unified ecosystem that enables real-time, AI-driven insights?"*. It mirrors the
+client `Presentation1.pptx` template (Scope Understanding, Core Functional
+Requirements, Data Integration & Infrastructure, the Medallion Architecture main
+slide, Risks/Impact/Mitigation, Critical Success Factors) re-populated for the
+manufacturing data-unification use case, with added Challenge Understanding,
+Business Value and Next Steps slides. Speaker notes on every slide.
+
+| File | Description |
+| --- | --- |
+| `Solution_Presentation_Challenge106.pptx` | The editable 16:9 solution deck (11 slides). |
+| `Solution_Presentation_Challenge106.pdf`  | A ready-to-view PDF render. |
+| `build_solution_deck.py` | Slide-by-slide content & layout. |
+| `lumenore_kit.py` | Lumenore/Netlink brand system: palette, logo, co-brand footer, KPI/stat cards, panels. |
+
+Slides: Cover → Challenge Understanding → Scope Understanding → Core Functional
+Requirements → Data Integration & Infrastructure → *Proposed Solution Architecture*
+(divider) → Solution Architecture (Bronze/Silver/Gold medallion lakehouse + Power BI
+& Lumenore AI) → Business Value & Outcomes → Risks, Impact & Mitigation → Critical
+Success Factors → Next Steps.
+
+```bash
+pip install --user python-pptx
+python build_solution_deck.py
+```
+
+> Sources used: the **Challenge #106** brief (Plant Intel, TMS, Iconics, Tool Room
+> DB, DRL; KPIs OEE / machine breakdown / quality) and the layout/branding of the
+> client's `Presentation1.pptx`. Scope dimensions are framed as discovery inputs
+> rather than assumed client figures.
+
+---
+
 # Netlink — E-Commerce CX Executive Sales Deck
 
 A professional, 10-slide executive sales presentation positioning **Netlink** as a
